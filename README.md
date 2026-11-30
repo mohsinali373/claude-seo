@@ -24,17 +24,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AgriciDaniel/claude-seo/actions/workflows/ci.yml"><img src="https://github.com/AgriciDaniel/claude-seo/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/mohsinali373/claude-seo/actions/workflows/ci.yml"><img src="https://github.com/mohsinali373/claude-seo/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://claude.com/product/claude-code"><img src="https://img.shields.io/badge/Claude%20Code-Plugin-blue" alt="Claude Code plugin" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
-  <a href="https://github.com/AgriciDaniel/claude-seo/releases"><img src="https://img.shields.io/github/v/release/AgriciDaniel/claude-seo" alt="Version" /></a>
+  <a href="https://github.com/mohsinali373/claude-seo/releases"><img src="https://img.shields.io/github/v/release/mohsinali373/claude-seo" alt="Version" /></a>
   <a href="tests/"><img src="https://img.shields.io/badge/tests-4311%20passing-brightgreen" alt="Tests" /></a>
-  <a href="https://github.com/AgriciDaniel/claude-seo"><img src="https://img.shields.io/github/stars/AgriciDaniel/claude-seo?style=flat" alt="GitHub stars" /></a>
+  <a href="https://github.com/mohsinali373/claude-seo"><img src="https://img.shields.io/github/stars/mohsinali373/claude-seo?style=flat" alt="GitHub stars" /></a>
   <a href="https://www.skool.com/ai-marketing-hub-pro"><img src="https://img.shields.io/badge/AI%20Marketing%20Hub-Pro%20community-purple" alt="AI Marketing Hub Pro community" /></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/21053"><img src="https://trendshift.io/api/badge/repositories/21053" alt="AgriciDaniel/claude-seo on Trendshift: GitHub Trending #12 Repository Of The Day" width="250" height="55" /></a>
+  <a href="https://trendshift.io/repositories/21053"><img src="https://trendshift.io/api/badge/repositories/21053" alt="mohsinali373/claude-seo on Trendshift: GitHub Trending #12 Repository Of The Day" width="250" height="55" /></a>
 </p>
 
 **Claude SEO is a free SEO plugin for Claude Code.** Give it any website and it runs a full SEO audit in 10 to 15 minutes, then hands you a clear action plan, sorted by what matters most.
@@ -209,7 +209,7 @@ Want the details? Read the [methodology](skills/seo/references/thinking-framewor
 You need [Claude Code](https://claude.com/product/claude-code) 1.0.33 or newer. Run these three commands inside it:
 
 ```bash
-/plugin marketplace add AgriciDaniel/claude-seo
+/plugin marketplace add mohsinali373/claude-seo
 /plugin install claude-seo@agricidaniel-claude-seo
 /seo setup
 ```
@@ -223,14 +223,14 @@ You need [Claude Code](https://claude.com/product/claude-code) 1.0.33 or newer. 
 <img src="assets/readme/v3/plat-unix.svg" width="1200" height="260" alt="Manual install: macOS and Linux: the install typed out in a terminal" />
 
 ```bash
-git clone --depth 1 https://github.com/AgriciDaniel/claude-seo.git
+git clone --depth 1 https://github.com/mohsinali373/claude-seo.git
 bash claude-seo/install.sh
 ```
 
 One-liner (curl, review then run):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/AgriciDaniel/claude-seo/main/install.sh > install.sh
+curl -fsSL https://raw.githubusercontent.com/mohsinali373/claude-seo/main/install.sh > install.sh
 cat install.sh        # review before running
 bash install.sh
 rm install.sh
@@ -245,7 +245,7 @@ rm install.sh
 <img src="assets/readme/v3/plat-win.svg" width="1200" height="260" alt="Manual install: Windows (PowerShell): the install typed out in a terminal" />
 
 ```powershell
-git clone --depth 1 https://github.com/AgriciDaniel/claude-seo.git
+git clone --depth 1 https://github.com/mohsinali373/claude-seo.git
 powershell -ExecutionPolicy Bypass -File claude-seo\install.ps1
 ```
 
@@ -344,7 +344,7 @@ Claude SEO runs inside Claude Code, so the pages and data it analyzes are sent t
 **Uninstall.** Installed as a plugin: `/plugin uninstall claude-seo@agricidaniel-claude-seo`. Installed manually:
 
 ```bash
-git clone --depth 1 https://github.com/AgriciDaniel/claude-seo.git
+git clone --depth 1 https://github.com/mohsinali373/claude-seo.git
 bash claude-seo/uninstall.sh
 ```
 
@@ -354,7 +354,7 @@ bash claude-seo/uninstall.sh
 
 Optional add-ons that bring in more data. Claude SEO works fully without them.
 
-- **Banana:** AI images for SEO, from social previews to blog heroes ([Claude Banana](https://github.com/AgriciDaniel/banana-claude))
+- **Banana:** AI images for SEO, from social previews to blog heroes ([Claude Banana](https://github.com/mohsinali373/banana-claude))
 - **SE Ranking:** your share of voice in ChatGPT, Gemini, Perplexity and Google AI answers
 - **Profound:** tracks when AI models cite your site
 - **Bing Webmaster:** Bing data plus instant IndexNow submission
@@ -368,11 +368,11 @@ Integrations built and maintained by other people, in their own repositories, ar
 
 ## Star history
 
-<a href="https://www.star-history.com/#AgriciDaniel/claude-seo&Date">
+<a href="https://www.star-history.com/#mohsinali373/claude-seo&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=AgriciDaniel/claude-seo&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=AgriciDaniel/claude-seo&type=Date" />
-    <img alt="Claude SEO GitHub stars over time" src="https://api.star-history.com/svg?repos=AgriciDaniel/claude-seo&type=Date" width="720" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=mohsinali373/claude-seo&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=mohsinali373/claude-seo&type=Date" />
+    <img alt="Claude SEO GitHub stars over time" src="https://api.star-history.com/svg?repos=mohsinali373/claude-seo&type=Date" width="720" />
   </picture>
 </a>
 
@@ -380,10 +380,10 @@ Integrations built and maintained by other people, in their own repositories, ar
 
 | Project | What it does |
 |---|---|
-| [Claude Blog](https://github.com/AgriciDaniel/claude-blog) | Writes and optimizes blog posts from your SEO findings |
-| [Claude Banana](https://github.com/AgriciDaniel/banana-claude) | AI image generation for SEO assets and posts |
-| [ChatGPT SEO](https://github.com/AgriciDaniel/chatgpt-seo) | Turns a page, draft or SEO export into a sourced fix plan inside ChatGPT |
-| [FLOW](https://github.com/AgriciDaniel/flow) | An evidence-led SEO framework with 42 AI prompts |
+| [Claude Blog](https://github.com/mohsinali373/claude-blog) | Writes and optimizes blog posts from your SEO findings |
+| [Claude Banana](https://github.com/mohsinali373/banana-claude) | AI image generation for SEO assets and posts |
+| [ChatGPT SEO](https://github.com/mohsinali373/chatgpt-seo) | Turns a page, draft or SEO export into a sourced fix plan inside ChatGPT |
+| [FLOW](https://github.com/mohsinali373/flow) | An evidence-led SEO framework with 42 AI prompts |
 
 **Docs:** [Installation](docs/INSTALLATION.md) · [Commands](docs/COMMANDS.md) · [Architecture](docs/ARCHITECTURE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Extensions setup](docs/MCP-INTEGRATION.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Contributors](CONTRIBUTORS.md)
 
@@ -398,7 +398,7 @@ Built by **[Agrici Daniel](https://agricidaniel.com/about)**, AI Workflow Archit
 <img src="assets/readme/v3/credits.svg" width="1200" height="420" alt="Thanks for playing: the three bots by a bonfire fed with search engine logos while the credits crawl into the stars." />
 
 <p align="center">
-  <a href="https://www.youtube.com/@AgriciDaniel"><img src="assets/readme/btn-youtube.svg" width="137" height="44" alt="Claude Code tutorials and demos on YouTube" /></a>
+  <a href="https://www.youtube.com/@mohsinali373"><img src="assets/readme/btn-youtube.svg" width="137" height="44" alt="Claude Code tutorials and demos on YouTube" /></a>
   <a href="https://www.skool.com/ai-marketing-hub"><img src="assets/readme/btn-hub.svg" width="210" height="44" alt="AI Marketing Hub, the free community on Skool" /></a>
   <a href="https://www.skool.com/ai-marketing-hub-pro"><img src="assets/readme/btn-pro.svg" width="155" height="44" alt="AI Marketing Hub Pro: early access to this skill" /></a>
 </p>
