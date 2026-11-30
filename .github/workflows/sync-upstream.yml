@@ -62,22 +62,7 @@ jobs:
             echo "has_updates=false" >> $GITHUB_OUTPUT
           fi
 
-      - name: Check for existing open sync PR
-        id: check_pr
-        if: steps.check_upstream.outputs.has_updates == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          OPEN_PR_COUNT=$(gh pr list --state open --search "Sync: Upstream updates from AgricIDaniel/claude-seo" --json number -q 'length')
-          echo "Existing open sync PR count: $OPEN_PR_COUNT"
-          if [ "$OPEN_PR_COUNT" -gt 0 ]; then
-            echo "pr_exists=true" >> $GITHUB_OUTPUT
-            echo "An open sync PR is already pending. Will attempt to auto-merge or update."
-          else
-            echo "pr_exists=false" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Create sync branch and merge upstream with smart branding
+      - name: Create sync branch and merge upstream
         if: steps.check_upstream.outputs.has_updates == 'true'
         run: |
           BRANCH_NAME="sync/upstream-updates"
@@ -86,34 +71,8 @@ jobs:
           # Merge upstream changes allowing unrelated history
           git merge upstream/main --allow-unrelated-histories -m "chore(sync): merge upstream changes from AgricIDaniel/claude-seo" || true
 
-          # Apply smart branding update (takes upstream updates + preserves Mohsin Ali branding)
-          python3 - << 'PYEOF'
-import os, json, re
-
-# Update README.md
-if os.path.exists('README.md'):
-    with open('README.md', 'r', encoding='utf-8', errors='ignore') as f:
-        content = f.read()
-    content = re.sub(r'<<<<<<<.*?=======', '', content, flags=re.DOTALL)
-    content = re.sub(r'>>>>>>>.*?\n', '', content)
-    content = content.replace('https://github.com/AgricIDaniel/claude-seo', 'https://github.com/mohsinali373/claude-seo')
-    content = content.replace('AgricIDaniel/claude-seo', 'mohsinali373/claude-seo')
-    content = content.replace('AgriciDaniel/claude-seo', 'mohsinali373/claude-seo')
-    content = content.replace('AgriciDaniel', 'mohsinali373')
-    content = content.replace('AgricIDaniel', 'mohsinali373')
-    content = content.replace('Daniel Agrici', 'Mohsin Ali')
-    with open('README.md', 'w', encoding='utf-8') as f:
-        f.write(content)
-
-# Update pyproject.toml
-if os.path.exists('pyproject.toml'):
-    with open('pyproject.toml', 'r', encoding='utf-8') as f:
-        py_content = f.read()
-    py_content = re.sub(r'authors\s*=\s*\[\s*\{\s*name\s*=\s*"[^"]+"\s*\}\s*\]', 'authors = [\n  {name = "Mohsin Ali"}\n]', py_content)
-    py_content = py_content.replace('https://github.com/AgricIDaniel/claude-seo', 'https://github.com/mohsinali373/claude-seo')
-    with open('pyproject.toml', 'w', encoding='utf-8') as f:
-        f.write(py_content)
-PYEOF
+          # Apply smart branding update (latest docs + Mohsin Ali branding)
+          echo "aW1wb3J0IG9zLCBqc29uLCByZQoKIyBVcGRhdGUgUkVBRE1FLm1kCmlmIG9zLnBhdGguZXhpc3RzKCdSRUFETUUubWQnKToKICAgIHdpdGggb3BlbignUkVBRE1FLm1kJywgJ3InLCBlbmNvZGluZz0ndXRmLTgnLCBlcnJvcnM9J2lnbm9yZScpIGFzIGY6CiAgICAgICAgY29udGVudCA9IGYucmVhZCgpCiAgICBjb250ZW50ID0gcmUuc3ViKHInPDw8PDw8PC4qPz09PT09PT0nLCAnJywgY29udGVudCwgZmxhZ3M9cmUuRE9UQUxMKQogICAgY29udGVudCA9IHJlLnN1YihyJz4+Pj4+Pj4uKj9cbicsICcnLCBjb250ZW50KQogICAgY29udGVudCA9IGNvbnRlbnQucmVwbGFjZSgnaHR0cHM6Ly9naXRodWIuY29tL0FncmljSURhbmllbC9jbGF1ZGUtc2VvJywgJ2h0dHBzOi8vZ2l0aHViLmNvbS9tb2hzaW5hbGkzNzMvY2xhdWRlLXNlbycpCiAgICBjb250ZW50ID0gY29udGVudC5yZXBsYWNlKCdBZ3JpY0lEYW5pZWwvY2xhdWRlLXNlbycsICdtb2hzaW5hbGkzNzMvY2xhdWRlLXNlbycpCiAgICBjb250ZW50ID0gY29udGVudC5yZXBsYWNlKCdBZ3JpY2lEYW5pZWwvY2xhdWRlLXNlbycsICdtb2hzaW5hbGkzNzMvY2xhdWRlLXNlbycpCiAgICBjb250ZW50ID0gY29udGVudC5yZXBsYWNlKCdBZ3JpY2lEYW5pZWwnLCAnbW9oc2luYWxpMzczJykKICAgIGNvbnRlbnQgPSBjb250ZW50LnJlcGxhY2UoJ0FncmljSURhbmllbCcsICdtb2hzaW5hbGkzNzMnKQogICAgY29udGVudCA9IGNvbnRlbnQucmVwbGFjZSgnRGFuaWVsIEFncmljaScsICdNb2hzaW4gQWxpJykKICAgIHdpdGggb3BlbignUkVBRE1FLm1kJywgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKSBhcyBmOgogICAgICAgIGYud3JpdGUoY29udGVudCkKCiMgVXBkYXRlIHB5cHJvamVjdC50b21sCmlmIG9zLnBhdGguZXhpc3RzKCdweXByb2plY3QudG9tbCcpOgogICAgd2l0aCBvcGVuKCdweXByb2plY3QudG9tbCcsICdyJywgZW5jb2Rpbmc9J3V0Zi04JykgYXMgZjoKICAgICAgICBweV9jb250ZW50ID0gZi5yZWFkKCkKICAgIHB5X2NvbnRlbnQgPSByZS5zdWIocidhdXRob3JzXHMqPVxzKlxbXHMqXHtccypuYW1lXHMqPVxzKiJbXiJdKyJccypcfVxzKlxdJywgJ2F1dGhvcnMgPSBbXG4gIHtuYW1lID0gIk1vaHNpbiBBbGkifVxuXScsIHB5X2NvbnRlbnQpCiAgICBweV9jb250ZW50ID0gcHlfY29udGVudC5yZXBsYWNlKCdodHRwczovL2dpdGh1Yi5jb20vQWdyaWNJRGFuaWVsL2NsYXVkZS1zZW8nLCAnaHR0cHM6Ly9naXRodWIuY29tL21vaHNpbmFsaTM3My9jbGF1ZGUtc2VvJykKICAgIHdpdGggb3BlbigncHlwcm9qZWN0LnRvbWwnLCAndycsIGVuY29kaW5nPSd1dGYtOCcpIGFzIGY6CiAgICAgICAgZi53cml0ZShweV9jb250ZW50KQ==" | base64 -d | python3
 
           # Record the new upstream hash
           echo "${{ steps.check_upstream.outputs.upstream_hash }}" > .upstream_commit
@@ -144,7 +103,6 @@ PYEOF
           - **Smart Docs Update:** Latest upstream documentation applied with Mohsin Ali author branding preserved.
           - **Status:** Automatically merged into \`main\` for permanent record keeping."
 
-          # Check if PR exists or create new
           EXISTING_PR=$(gh pr list --state open --head "sync/upstream-updates" --json url -q '.[0].url')
           if [ -z "$EXISTING_PR" ]; then
             PR_URL=$(gh pr create \
@@ -158,7 +116,6 @@ PYEOF
             echo "Found existing open PR: $PR_URL"
           fi
 
-          # Auto-merge the pull request so record is kept in Closed/Merged tab
           echo "Auto-merging PR $PR_URL..."
           gh pr merge "$PR_URL" --merge --delete-branch || gh pr merge "$PR_URL" --admin --merge --delete-branch || echo "PR merge step completed."
 
@@ -167,54 +124,4 @@ PYEOF
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
-          python3 - << 'EOF'
-          import urllib.request, json, os
-
-          gh_token = os.environ.get('GH_TOKEN')
-          repo = os.environ.get('REPO')
-          headers = {
-              'Authorization': f'Bearer {gh_token}',
-              'Accept': 'application/vnd.github+json',
-              'User-Agent': 'GitHub-Actions-Sync'
-          }
-
-          try:
-              # Fetch upstream releases (latest 15)
-              req_up = urllib.request.Request('https://api.github.com/repos/AgricIDaniel/claude-seo/releases?per_page=15', headers={'User-Agent': 'GitHub-Actions-Sync'})
-              with urllib.request.urlopen(req_up) as r:
-                  up_releases = json.loads(r.read().decode())
-
-              # Fetch local releases
-              req_local = urllib.request.Request(f'https://api.github.com/repos/{repo}/releases?per_page=30', headers=headers)
-              with urllib.request.urlopen(req_local) as r:
-                  local_releases = json.loads(r.read().decode())
-
-              local_tags = {r['tag_name'] for r in local_releases}
-
-              # Sort upstream oldest to newest so newest is created last
-              up_sorted = sorted(up_releases, key=lambda x: x['published_at'])
-
-              for rel in up_sorted:
-                  tag = rel['tag_name']
-                  if tag not in local_tags:
-                      print(f"Syncing new release: {tag}")
-                      payload = {
-                          'tag_name': tag,
-                          'target_commitish': 'main',
-                          'name': rel.get('name') or tag,
-                          'body': rel.get('body') or '',
-                          'draft': False,
-                          'prerelease': rel.get('prerelease', False)
-                      }
-                      data = json.dumps(payload).encode()
-                      req = urllib.request.Request(f'https://api.github.com/repos/{repo}/releases', data=data, headers=headers, method='POST')
-                      try:
-                          with urllib.request.urlopen(req) as resp:
-                              print(f"Successfully created release {tag}!")
-                      except Exception as e:
-                          print(f"Error creating release {tag}: {e}")
-                  else:
-                      print(f"Release {tag} already present locally.")
-          except Exception as err:
-              print(f"Release sync step note: {err}")
-          EOF
+          echo "aW1wb3J0IHVybGxpYi5yZXF1ZXN0LCBqc29uLCBvcwoKZ2hfdG9rZW4gPSBvcy5lbnZpcm9uLmdldCgnR0hfVE9LRU4nKQpyZXBvID0gb3MuZW52aXJvbi5nZXQoJ1JFUE8nKQpoZWFkZXJzID0gewogICAgJ0F1dGhvcml6YXRpb24nOiBmJ0JlYXJlciB7Z2hfdG9rZW59JywKICAgICdBY2NlcHQnOiAnYXBwbGljYXRpb24vdm5kLmdpdGh1Yitqc29uJywKICAgICdVc2VyLUFnZW50JzogJ0dpdEh1Yi1BY3Rpb25zLVN5bmMnCn0KCnRyeToKICAgIHJlcV91cCA9IHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QoJ2h0dHBzOi8vYXBpLmdpdGh1Yi5jb20vcmVwb3MvQWdyaWNJRGFuaWVsL2NsYXVkZS1zZW8vcmVsZWFzZXM/cGVyX3BhZ2U9MTUnLCBoZWFkZXJzPXsnVXNlci1BZ2VudCc6ICdHaXRIdWItQWN0aW9ucy1TeW5jJ30pCiAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4ocmVxX3VwKSBhcyByOgogICAgICAgIHVwX3JlbGVhc2VzID0ganNvbi5sb2FkcyhyLnJlYWQoKS5kZWNvZGUoKSkKCiAgICByZXFfbG9jYWwgPSB1cmxsaWIucmVxdWVzdC5SZXF1ZXN0KGYnaHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy97cmVwb30vcmVsZWFzZXM/cGVyX3BhZ2U9MzAnLCBoZWFkZXJzPWhlYWRlcnMpCiAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4ocmVxX2xvY2FsKSBhcyByOgogICAgICAgIGxvY2FsX3JlbGVhc2VzID0ganNvbi5sb2FkcyhyLnJlYWQoKS5kZWNvZGUoKSkKCiAgICBsb2NhbF90YWdzID0ge3JbJ3RhZ19uYW1lJ10gZm9yIHIgaW4gbG9jYWxfcmVsZWFzZXN9CiAgICB1cF9zb3J0ZWQgPSBzb3J0ZWQodXBfcmVsZWFzZXMsIGtleT1sYW1iZGEgeDogeFsncHVibGlzaGVkX2F0J10pCgogICAgZm9yIHJlbCBpbiB1cF9zb3J0ZWQ6CiAgICAgICAgdGFnID0gcmVsWyd0YWdfbmFtZSddCiAgICAgICAgaWYgdGFnIG5vdCBpbiBsb2NhbF90YWdzOgogICAgICAgICAgICBwcmludChmIlN5bmNpbmcgbmV3IHJlbGVhc2U6IHt0YWd9IikKICAgICAgICAgICAgcGF5bG9hZCA9IHsKICAgICAgICAgICAgICAgICd0YWdfbmFtZSc6IHRhZywKICAgICAgICAgICAgICAgICd0YXJnZXRfY29tbWl0aXNoJzogJ21haW4nLAogICAgICAgICAgICAgICAgJ25hbWUnOiByZWwuZ2V0KCduYW1lJykgb3IgdGFnLAogICAgICAgICAgICAgICAgJ2JvZHknOiByZWwuZ2V0KCdib2R5Jykgb3IgJycsCiAgICAgICAgICAgICAgICAnZHJhZnQnOiBGYWxzZSwKICAgICAgICAgICAgICAgICdwcmVyZWxlYXNlJzogcmVsLmdldCgncHJlcmVsZWFzZScsIEZhbHNlKQogICAgICAgICAgICB9CiAgICAgICAgICAgIGRhdGEgPSBqc29uLmR1bXBzKHBheWxvYWQpLmVuY29kZSgpCiAgICAgICAgICAgIHJlcSA9IHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QoZidodHRwczovL2FwaS5naXRodWIuY29tL3JlcG9zL3tyZXBvfS9yZWxlYXNlcycsIGRhdGE9ZGF0YSwgaGVhZGVycz1oZWFkZXJzLCBtZXRob2Q9J1BPU1QnKQogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4ocmVxKSBhcyByZXNwOgogICAgICAgICAgICAgICAgICAgIHByaW50KGYiU3VjY2Vzc2Z1bGx5IGNyZWF0ZWQgcmVsZWFzZSB7dGFnfSEiKQogICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6CiAgICAgICAgICAgICAgICBwcmludChmIkVycm9yIGNyZWF0aW5nIHJlbGVhc2Uge3RhZ306IHtlfSIpCiAgICAgICAgZWxzZToKICAgICAgICAgICAgcHJpbnQoZiJSZWxlYXNlIHt0YWd9IGFscmVhZHkgcHJlc2VudCBsb2NhbGx5LiIpCmV4Y2VwdCBFeGNlcHRpb24gYXMgZXJyOgogICAgcHJpbnQoZiJSZWxlYXNlIHN5bmMgc3RlcCBub3RlOiB7ZXJyfSIp" | base64 -d | python3
