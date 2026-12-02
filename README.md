@@ -1,5 +1,5 @@
 <!--
-  Claude SEO (claude-seo): free, open-source SEO audit plugin for Claude Code by Agrici Daniel.
+  Claude SEO (claude-seo): free, open-source SEO audit plugin for Claude Code by Mohsin Ali.
   Technical SEO, Core Web Vitals, E-E-A-T, Schema.org, AI search (GEO), local SEO, e-commerce and international SEO.
   29 sub-skills and 20 specialist agents. MIT licensed.
 -->
@@ -356,7 +356,6 @@ Uninstalling removes the skills and agents only. Credentials and DataForSEO spen
 
 Optional add-ons that bring in more data. Claude SEO works fully without them.
 
-- **Banana:** AI images for SEO, from social previews to blog heroes ([Claude Banana](https://github.com/mohsinali373/banana-claude))
 - **SE Ranking:** your share of voice in ChatGPT, Gemini, Perplexity and Google AI answers
 - **Profound:** tracks when AI models cite your site
 - **Bing Webmaster:** Bing data plus instant IndexNow submission
@@ -383,9 +382,7 @@ Integrations built and maintained by other people, in their own repositories, ar
 | Project | What it does |
 |---|---|
 | [Claude Blog](https://github.com/mohsinali373/claude-blog) | Writes and optimizes blog posts from your SEO findings |
-| [Claude Banana](https://github.com/mohsinali373/banana-claude) | AI image generation for SEO assets and posts |
 | [ChatGPT SEO](https://github.com/mohsinali373/chatgpt-seo) | Turns a page, draft or SEO export into a sourced fix plan inside ChatGPT |
-| [FLOW](https://github.com/mohsinali373/flow) | An evidence-led SEO framework with 42 AI prompts |
 
 **Docs:** [Installation](docs/INSTALLATION.md) · [Commands](docs/COMMANDS.md) · [Architecture](docs/ARCHITECTURE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Extensions setup](docs/MCP-INTEGRATION.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Contributors](CONTRIBUTORS.md)
 
@@ -395,7 +392,7 @@ MIT License, see [LICENSE](LICENSE). Contributions are welcome: read [CONTRIBUTI
 
 ## Author
 
-Built by **[Agrici Daniel](https://agricidaniel.com/about)**, AI Workflow Architect, with help from the [AI Marketing Hub Pro](https://www.skool.com/ai-marketing-hub-pro) community.
+Built by **[Mohsin Ali](https://github.com/mohsinali373)**, AI Workflow Architect, with help from the [AI Marketing Hub Pro](https://www.skool.com/ai-marketing-hub-pro) community.
 
 <img src="assets/readme/v3/credits.svg" width="1200" height="420" alt="Thanks for playing: the three bots by a bonfire fed with search engine logos while the credits crawl into the stars." />
 
