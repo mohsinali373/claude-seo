@@ -224,7 +224,7 @@ You need [Claude Code](https://claude.com/product/claude-code) 1.0.33 or newer. 
 Claude SEO is built and tested for Claude Code. The repository also carries a Codex plugin manifest ([`.codex-plugin/plugin.json`](.codex-plugin/plugin.json)) and a Codex repo marketplace ([`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)), so Codex can install it:
 
 ```bash
-codex plugin marketplace add AgriciDaniel/claude-seo
+codex plugin marketplace add mohsinali373/claude-seo
 ```
 
 Then install Claude SEO from the Codex plugin browser. Read the limits first, because Codex does not run everything the Claude Code install runs:
