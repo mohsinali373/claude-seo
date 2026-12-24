@@ -253,7 +253,7 @@ Download, review, then run (curl):
 
 ```bash
 
-curl -fsSL https://raw.githubusercontent.com/mohsinali373/claude-seo/v3.0.0/install.sh > install.sh
+curl -fsSL https://raw.githubusercontent.com/mohsinali373/claude-seo/v3.0.1/install.sh > install.sh
 cat install.sh        # review before running
 bash install.sh
 rm install.sh
